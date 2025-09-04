@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<head>
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1.0 ">
+  <title>Notepad</title>
+  <style>
+    @media(max-width:768px){
+      .layout{
+        max-width:100%;
+      }
+    }
+  body{
+    margin:auto;
+    
+  }
+   
+  .overlay{
+    position:fixed;
+    background-color:black;
+    width:100%;
+    height:100%;
+    top:0px;
+    left:0px;
+    opacity:0.9;
+    margin:0px;
+    z-index:3;
+    display:none;
+  }
+  .popup{
+    position:relative;
+    background-color:#fd6569;
+    padding-top:5px;
+    padding-left:10px;
+    width:300px;
+    height:220px;
+    margin:auto;
+    justify-content:center;
+    align-items:flex-start;
+    margin-top:50%;
+    
+  }
+  #title{
+    background-color:transparent;
+    width:270px;
+    margin-bottom:15px;
+    border:none;
+    border-bottom:2px solid black;
+    font-size:20px;
+  }
+  #title::placeholder{
+    color:black;
+    
+  }
+  #title:focus{
+    outline:none;
+  }
+  #notes{
+    background-color:transparent;
+    width:270px;
+    margin-bottom:15px;
+    padding-bottom:10px;
+    border:none;
+    border:2px solid black;
+    font-size:20px;
+  }
+  #notes::placeholder{
+    color:black;
+  }
+  #notes:focus{
+    outline:none;
+  }
+  button{
+    background-color:black;
+    color:white;
+    padding:5px;
+    padding-left:10px;
+    padding-right:10px;
+    border:none;
+  }
+  .container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:10px;
+  
+  }
+  .layout{
+    position:relative;
+    background-color:black;
+    color:white;
+    flex:1 1 30%;
+    width:30%;
+    margin:10px;
+    padding:10px;
+    max-width:150px;
+    min-width:100px;
+    max-height:30vh;
+    min-height:150px;
+    box-sizing:border-box;
+    overflow:auto;
+    z-index:1;
+  }
+  .deleteBtn{
+    position:relative;
+    background-color:#fd6569;
+    border:none;
+    border-radius:5px;
+    margin-bottom:10px;
+    
+  }
+  #add{
+    position:fixed;
+    background-color:#fd6569;
+    font-size:30px;
+    border:none;
+    border-radius:100%;
+    padding-top:5%;
+    padding-bottom:5%;
+    padding-left:2.5%;
+    padding-right:2.5%;
+    top:80%;
+    left:78%;
+    z-index:2;
+  }
+  h1{
+    background-color:#fd6569;
+    color:black;
+    font-size:40px;
+    border-top-left-radius:5px;
+    border-top-right-radius:5px;
+    margin:0px;
+  }
+  h2{
+    color:#fd6569;
+    margin-top:0px;
+    padding-top:0px;
+    margin-bottom:0px;
+  }
+  p{
+    padding-top:0px;
+    margin-top:5px;
+  }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="popup">
+      <h3>ADD NOTES</h3>
+      <input id="title" placeholder="Note Title">
+      <textarea id="notes" placeholder="Notes"></textarea>
+      <button id="add-note">ADD</button>
+      <button id="clear-note" onclick="clearBtn()">CLEAR</button>
+    </div> 
+  </div>
+  <h1>Notepad</h1>
+  <div class="container"></div>
+  <button id="add" onclick="overlayBtn()">+</button>
+</body>
+
+<script>
+var overlay=document.querySelector(".overlay")
+var container=document.querySelector(".container")
+var title=document.getElementById("title")
+var notes=document.getElementById("notes")
+var add=document.getElementById("add-note")
+var deleteBtn=document.querySelector(".deleteBtn")
+function overlayBtn(){
+  overlay.style.display="block";
+}
+function clearBtn(){
+  overlay.style.display="none"
+}
+function delBtn(event){
+  event.target.parentElement.remove()
+}
+add.addEventListener("click",function(event){
+  var div=document.createElement("div")
+  div.setAttribute("class","layout")
+  div.innerHTML=` <h2>${title.value}</h2> 
+  <p>${notes.value}</p>
+  <button onclick="delBtn(event)" class="deleteBtn">delete</button> `
+  container.append(div)
+  overlay.style.display="none"
+  title.value=""
+  notes.value=""
+})
+</script>
